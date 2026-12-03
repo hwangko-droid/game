@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 동아리 발표 영상관</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1d1b18; --muted:#6b665d; --line:#e4dfd4;
+  --accent:#c2410c; --accent-soft:#fde7d9; --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15140f; --surface:#1f1d18; --ink:#f1ede4; --muted:#a39d90; --line:#34302a;
+    --accent:#fb923c; --accent-soft:#3a2416; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 16px 64px}
+header h1{font-size:clamp(26px,4.5vw,40px);font-weight:900;margin:0;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 20px}
+.search{flex:1 1 240px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);outline:2px solid var(--accent);outline-offset:2px}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--accent-soft),var(--line));position:relative;display:grid;place-items:center;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .initial{font-size:42px;font-weight:900;color:var(--accent);opacity:.8}
+.play{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.body{padding:14px 16px 16px}
+.body h2{font-size:18px;margin:0 0 4px}
+.body .sub{color:var(--muted);font-size:13px;margin:0 0 10px;min-height:1.5em}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+
+/* player */
+dialog{border:none;padding:0;width:min(1100px,100vw - 24px);max-height:calc(100vh - 24px);background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,9,7,.75)}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ph h3{margin:0;font-size:18px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0}
+.tab{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.stage{padding:12px 16px 16px}
+.frame{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.frame iframe{width:100%;height:100%;border:0}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.pf a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+@media (max-width:600px){.count{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>2026 동아리 발표 영상관</h1>
+    <p>동아리 카드를 누르면 바로 재생됩니다. 활동 영상과 슬라이드 영상은 창 위쪽 탭으로 바꿔 볼 수 있어요.</p>
+  </header>
+
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="동아리 이름으로 찾기 (예: 라디안, 독서)">
+    <button class="chip" data-f="all" aria-pressed="true">전체</button>
+    <button class="chip" data-f="영상" aria-pressed="false">활동 영상 있음</button>
+    <button class="chip" data-f="슬라이드" aria-pressed="false">슬라이드 있음</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty" hidden>찾는 동아리가 없습니다.</p>
+
+  <footer>
+    영상은 구글 드라이브 「동아리 발표 영상」 폴더에서 바로 불러옵니다. 재생이 안 되면 해당 파일의 공유 설정(링크가 있는 사용자 보기 가능)을 확인하세요.
+  </footer>
+</div>
+
+<dialog id="player" aria-labelledby="ptitle">
+  <div class="ph">
+    <button class="icon-btn" id="prev" aria-label="이전 동아리">◀</button>
+    <h3 id="ptitle"></h3>
+    <button class="icon-btn" id="next" aria-label="다음 동아리">▶</button>
+    <button class="icon-btn" id="close" aria-label="닫기">✕</button>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="stage">
+    <div class="frame" id="frame"></div>
+    <div class="pf"><span id="fname"></span><a id="open" target="_blank" rel="noopener">드라이브에서 열기 ↗</a></div>
+  </div>
+</dialog>
+
+<script>
+/* 영상 목록: 새 영상이 생기면 여기 한 줄씩 추가하면 됩니다.
+   id = 구글 드라이브 파일 주소 .../file/d/【이 부분】/view  */
+const CLUBS = [
+  {name:"라디안", sub:"", videos:[
+    {label:"활동 영상", kind:"영상", id:"1wHu3A1loiLj8ylkvkyi84S9HbjkLfSz9", file:"라디안 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"1WtGpui_mah-AJy7tHqc-J1Sh-Jf9s1Qe", file:"라디안 슬라이드.mp4"}]},
+  {name:"이각형", sub:"", videos:[
+    {label:"활동 영상", kind:"영상", id:"1L8mpRmR0CiYFN7LdffX7_lThzXpbyLAG", file:"이각형 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"1f3Y04RGvaq-1A23LK9q8_29BD3SfR4E1", file:"이각형 슬라이드.mp4"}]},
+  {name:"인테거", sub:"물리·화학 탐구 동아리 大인테거", videos:[
+    {label:"발표회 영상", kind:"영상", id:"1eLOmFw05UJaJFyvgw69VvAU4klgvbcBj", file:"인테거 동아리 발표회 영상.mp4"},
+    {label:"활동 발표", kind:"슬라이드", id:"1qA9bbi7p0wLmkD_bYdfhJ1KZCNhKhDKO", file:"물리·화학 탐구 동아리 大인테거 활동 발표.mp4"}]},
+  {name:"세상갈피", sub:"독서토론 · 카프카 『변신』", videos:[
+    {label:"발표회 영상", kind:"영상", id:"1wgkWVsbF6akFHpriwwUCD7Fiv5lj1GdV", file:"동아리 발표회 세상갈피 동영상.mp4"},
+    {label:"『변신』 독서토론", kind:"영상", id:"1OEIjBnzIX8V8QqjMOHePHV3i3Ni-cyYX", file:"세상갈피 카프카 변신 독서토론 .mp4"}]},
+  {name:"페이지 터너", sub:"", videos:[
+    {label:"활동 영상", kind:"영상", id:"1GlQWwdbh6WxnoeSPSRmN3pPtsy1CjTu-", file:"페이지 터너 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"1NM8sWC7rCM71_6a9ECihhW5ZhTcSgXFj", file:"페이지 터너 슬라이드.mp4"}]},
+  {name:"MAP", sub:"", videos:[
+    {label:"활동 영상", kind:"영상", id:"1FghWEqpyAa5XFsualnD1beyUzwCXGc7R", file:"MAP 동아리 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"18UiMIUezx7wZA9-O9uwK7ewKer6CMXvZ", file:"MAP 동아리 슬라이드.mp4"}]},
+  {name:"오투", sub:"", videos:[
+    {label:"1년 활동 영상", kind:"영상", id:"1qvT8-hx0_sjUy3DewMAdYhfPOi1sfmVO", file:"오투 동아리 1년 활동 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"16tpsDGpDc4dVtGfDRvlCOEwtgLxWR7e3", file:"오투 동아리 활동 슬라이드 영상.mp4"}]},
+  {name:"멘토스", sub:"", videos:[
+    {label:"활동 영상", kind:"영상", id:"1XbOGDk587PuNmFaLFP2-DZ9CUiF6zw6O", file:"멘토스 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"1iUXPo174sLWR4CnQcYrOEUbufECRAfPp", file:"멘토스 슬라이드.mp4"}]},
+  {name:"정글의 법칙", sub:"", videos:[
+    {label:"활동 영상", kind:"영상", id:"1EyeYkJPh8KVnvIGElwDBF78hL3J8lFnE", file:"정글의 법칙 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"1e-dBjgtWBQOTMkuyVsE-oVpU-ICt88iI", file:"정글의 법칙 슬라이드.mp4"}]},
+  {name:"바이탈", sub:"", videos:[
+    {label:"활동 영상", kind:"영상", id:"1e9Sm56AVBV9ViDG-owWvX95gamvz92Ow", file:"바이탈 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"1zxLxv7SvXYS8tg-W7gLlphJ2GIdnmilW", file:"바이탈 슬라이드.mp4"}]},
+  {name:"코프", sub:"", videos:[
+    {label:"활동 영상", kind:"영상", id:"1xH4Zg2W18HNwghFSep_lwXA4wrj74qgH", file:"코프 영상.mp4"},
+    {label:"슬라이드", kind:"슬라이드", id:"17QxNA-0OOlRGW8wI8S0c6PcgtY9Qtygf", file:"코프 슬라이드.mp4"}]},
+  {name:"포아탄", sub:"", videos:[
+    {label:"슬라이드", kind:"슬라이드", id:"1aRj_3hlhiy_e3B5lPpP1iZZMgTWCbOTv", file:"포아탄 슬라이드.mp4"}]},
+  {name:"호미동", sub:"", videos:[
+    {label:"슬라이드", kind:"슬라이드", id:"18ZR2S7IQZ0U_Z1UjvmTzFlAv-YmnUFsa", file:"호미동 슬라이드.mp4"}]},
+  {name:"오선지", sub:"", videos:[
+    {label:"슬라이드", kind:"슬라이드", id:"1hTBqpIq9fMQmZF-oK3QtDUlef2PA6wX7", file:"오선지 슬라이드.mp4"}]},
+  {name:"페이즈 댄스", sub:"", videos:[
+    {label:"슬라이드", kind:"슬라이드", id:"1L7WPPjV53tX2J5Ygrb43_8v2UCLXnz_C", file:"페이즈 댄스 슬라이드.mp4"}]},
+];
+
+const $ = s => document.querySelector(s);
+const grid=$("#grid"), dlg=$("#player");
+let filter="all", visible=[], cur=0, curVid=0;
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  visible = CLUBS.filter(c =>
+    (filter==="all" || c.videos.some(v=>v.kind===filter)) &&
+    (!q || (c.name+" "+c.sub+" "+c.videos.map(v=>v.file).join(" ")).toLowerCase().includes(q)));
+  grid.innerHTML="";
+  visible.forEach((c,i)=>{
+    const b=document.createElement("button");
+    b.className="card"; b.type="button";
+    b.innerHTML=`<div class="thumb"><span class="initial"></span><img alt="" loading="lazy"><span class="play"></span></div>
+      <div class="body"><h2></h2><p class="sub"></p><div class="tags"></div></div>`;
+    b.querySelector(".initial").textContent=c.name[0];
+    const img=b.querySelector("img");
+    img.src=`https://drive.google.com/thumbnail?id=${c.videos[0].id}&sz=w640`;
+    img.onerror=()=>img.remove();
+    b.querySelector("h2").textContent=c.name;
+    b.querySelector(".sub").textContent=c.sub;
+    const tags=b.querySelector(".tags");
+    c.videos.forEach(v=>{const t=document.createElement("span");t.className="tag";t.textContent=v.label;tags.append(t)});
+    b.onclick=()=>open(i);
+    grid.append(b);
+  });
+  $("#count").textContent=`동아리 ${visible.length}개 · 영상 ${visible.reduce((n,c)=>n+c.videos.length,0)}편`;
+  $("#empty").hidden=visible.length>0;
+}
+
+function open(i){ cur=i; curVid=0; show(); if(!dlg.open) dlg.showModal(); }
+function show(){
+  const c=visible[cur];
+  $("#ptitle").textContent=c.name+(c.sub?` — ${c.sub}`:"");
+  const tabs=$("#tabs"); tabs.innerHTML="";
+  c.videos.forEach((v,j)=>{
+    const t=document.createElement("button");
+    t.className="tab"; t.role="tab"; t.textContent=v.label;
+    t.setAttribute("aria-selected", j===curVid);
+    t.onclick=()=>{curVid=j;show()};
+    tabs.append(t);
+  });
+  const v=c.videos[curVid];
+  $("#frame").innerHTML=`<iframe src="https://drive.google.com/file/d/${v.id}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  $("#fname").textContent=v.file;
+  $("#open").href=`https://drive.google.com/file/d/${v.id}/view`;
+}
+function step(d){ cur=(cur+d+visible.length)%visible.length; curVid=0; show(); }
+
+$("#prev").onclick=()=>step(-1);
+$("#next").onclick=()=>step(1);
+$("#close").onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>{$("#frame").innerHTML=""});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener("keydown",e=>{
+  if(!dlg.open) return;
+  if(e.key==="ArrowLeft") step(-1);
+  if(e.key==="ArrowRight") step(1);
+});
+$("#q").addEventListener("input",render);
+document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
+  filter=ch.dataset.f;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===ch));
+  render();
+});
+render();
+</script>
+</body>
+</html>
