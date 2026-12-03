@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>호남고 동아리 영상관 (USB)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5fa; --surface:#ffffff; --ink:#14162b; --muted:#5d6180; --line:#e3e5ef;
+  --hero:#0d1024; --hero-ink:#f4f5ff;
+  --sci:#0ea5a4; --sci-2:#22d3ee;
+  --hum:#7c4dff; --hum-2:#c084fc;
+  --art:#f9622e; --art-2:#fbbf24;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(20,22,43,.06),0 10px 30px -12px rgba(20,22,43,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0d1a; --surface:#151829; --ink:#eef0ff; --muted:#9aa0c3; --line:#262a42;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Pretendard Variable",system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+.display{font-family:"Black Han Sans",Pretendard,sans-serif;font-weight:400;letter-spacing:-.01em}
+.inner{max-width:1200px;margin:0 auto;padding:0 16px}
+
+/* ── HERO */
+.hero{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink);padding:64px 0 56px}
+.hero::before,.hero::after,.hero .blob{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.hero::before{width:420px;height:420px;background:var(--sci);left:-120px;top:-140px}
+.hero::after{width:460px;height:460px;background:var(--hum);right:-140px;top:-60px}
+.hero .blob{width:380px;height:380px;background:var(--art);left:38%;bottom:-260px}
+.hero .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero .inner{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.18em;color:#c9cdf5;border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 4px rgba(255,77,109,.25);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,77,109,0)}}
+.hero h1{font-size:clamp(46px,10vw,104px);line-height:1;margin:18px 0 14px}
+.hero h1 span{background:linear-gradient(90deg,var(--sci-2),var(--hum-2) 50%,var(--art-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(16px,2.2vw,20px);color:#c9cdf5;max-width:640px;margin:0}
+.stats{display:flex;gap:28px;margin:28px 0 34px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:34px;line-height:1}
+.stats span{font-size:13px;color:#9ea3d6;margin-top:4px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.doors{grid-template-columns:1fr}}
+.door{position:relative;text-align:left;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:18px 18px 16px;color:#fff;font:inherit;cursor:pointer;overflow:hidden;background:rgba(255,255,255,.04);transition:transform .2s,border-color .2s}
+.door::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:.18;transition:opacity .2s}
+.door:hover,.door:focus-visible{transform:translateY(-3px);border-color:var(--c2);outline:none}
+.door:hover::before,.door:focus-visible::before{opacity:.38}
+.door>*{position:relative}
+.door .k{font-size:28px;display:flex;justify-content:space-between;align-items:baseline}
+.door .k small{font-family:Pretendard,sans-serif;font-size:14px;font-weight:600;opacity:.8}
+.door p{margin:6px 0 0;font-size:14px;color:#d7daf7}
+.door.sci{--c1:var(--sci);--c2:var(--sci-2)} .door.hum{--c1:var(--hum);--c2:var(--hum-2)} .door.art{--c1:var(--art);--c2:var(--art-2)}
+
+/* ── FILTER BAR */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .inner{display:flex;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14.5px;padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{color:#fff;background:var(--ink)}
+.seg button[data-f="sci"][aria-pressed="true"]{background:var(--sci)}
+.seg button[data-f="hum"][aria-pressed="true"]{background:var(--hum)}
+.seg button[data-f="art"][aria-pressed="true"]{background:var(--art)}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+.search input:focus{outline:2px solid var(--hum);outline-offset:1px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+
+/* ── SECTIONS */
+main{padding:8px 0 40px}
+section.cat{margin-top:44px;scroll-margin-top:80px}
+.cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.cat-head h2{margin:0;font-size:clamp(30px,5vw,42px);line-height:1;display:flex;align-items:center;gap:12px}
+.cat-head h2::before{content:"";width:12px;height:34px;border-radius:4px;background:linear-gradient(var(--c2),var(--c1))}
+.cat-head p{margin:0;color:var(--muted);font-size:15px}
+.sci{--c1:var(--sci);--c2:var(--sci-2)} .hum{--c1:var(--hum);--c2:var(--hum-2)} .art{--c1:var(--art);--c2:var(--art-2)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 22px 40px -18px color-mix(in srgb,var(--c1) 70%,transparent);outline:none}
+.card:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.thumb .mono{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.9);font-size:64px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(5,6,18,.82))}
+.thumb .name{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;color:#fff;font-size:30px;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.thumb .tag{position:absolute;left:12px;top:12px;z-index:1;font-size:12.5px;font-weight:700;color:#fff;background:color-mix(in srgb,var(--c1) 88%,black);padding:5px 10px;border-radius:999px}
+.thumb .cnt{position:absolute;right:12px;top:12px;z-index:1;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:5px 9px;border-radius:999px}
+.thumb .play{position:absolute;z-index:1;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;transform:scale(.85);opacity:.92;transition:transform .25s,opacity .25s}
+.thumb .play::after{content:"";border-left:14px solid var(--c1);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.card:hover .play{transform:scale(1);opacity:1}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cbody .desc{margin:0;font-size:14.5px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cbody .booth{margin-top:auto;font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+.cbody .booth b{color:var(--c1);white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:60px 0;font-size:16px}
+
+/* ── PLAYER */
+dialog{border:none;padding:0;width:min(1140px,100vw - 16px);max-height:calc(100dvh - 16px);background:#0b0d1a;color:#eef0ff;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:auto}
+dialog::backdrop{background:rgba(5,6,16,.78);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:0;z-index:2;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 40%,#0b0d1a),#0b0d1a 70%);border-bottom:1px solid rgba(255,255,255,.08)}
+.ph .ttl{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}
+.ph h3{margin:0;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .catname{font-size:13px;font-weight:700;color:var(--c2);white-space:nowrap}
+.ib{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;width:40px;height:40px;font:inherit;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:rgba(255,255,255,.14)}
+.pbody{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;padding:18px}
+@media (max-width:860px){.pbody{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid rgba(255,255,255,.16);background:transparent;color:#cfd3f7;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tab[aria-selected="true"]{background:linear-gradient(90deg,var(--c1),var(--c2));border-color:transparent;color:#fff}
+.frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 50px -20px color-mix(in srgb,var(--c1) 60%,transparent)}
+.frame iframe,.frame video{width:100%;height:100%;border:0;display:block;background:#000}
+.missing{height:100%;display:grid;place-items:center;text-align:center;padding:20px;color:#cfd3f7;font-size:15px;line-height:1.6}
+.missing code{font-size:13px;color:#fff;background:rgba(255,255,255,.1);padding:2px 6px;border-radius:6px}
+.subbtn{display:block;text-align:center;margin-top:8px;font-size:13px;color:#8d92b8}
+.openbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;text-decoration:none;font-weight:800;font-size:16px;transition:filter .2s}
+.openbtn:hover{filter:brightness(1.1)}
+.hint{font-size:12.5px;color:#8d92b8;margin:8px 0 0;text-align:center}
+.info .field{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:color-mix(in srgb,var(--c1) 70%,transparent);padding:5px 11px;border-radius:999px}
+.info .pdesc{font-size:17px;line-height:1.6;margin:12px 0 18px;color:#eef0ff}
+.info h4{margin:0 0 10px;font-size:13px;letter-spacing:.12em;color:#8d92b8}
+.acts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.acts li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#dfe2fb;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
+.acts li::before{content:"";flex:0 0 8px;height:8px;margin-top:7px;border-radius:50%;background:var(--c2)}
+.pbooth{border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 30%,transparent),color-mix(in srgb,var(--c2) 14%,transparent));border:1px solid color-mix(in srgb,var(--c2) 35%,transparent);font-size:14.5px}
+.pbooth b{display:block;font-size:12px;letter-spacing:.12em;color:var(--c2);margin-bottom:2px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13.5px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="blob"></div><div class="grain"></div>
+  <div class="inner">
+    <span class="eyebrow"><i></i>2026 HONAM HIGH SCHOOL CLUBS</span>
+    <h1 class="display">동아리<br><span>영상관</span></h1>
+    <p class="lead">실험실에서, 도서관에서, 체육관에서. 선배들이 1년 동안 직접 만든 영상으로 우리 학교 동아리를 미리 만나 보세요.</p>
+    <div class="stats">
+      <div><b class="display" id="sClubs">16</b><span>개 동아리</span></div>
+      <div><b class="display" id="sVids">28</b><span>편 영상</span></div>
+      <div><b class="display">3</b><span>개 분야</span></div>
+    </div>
+    <div class="doors">
+      <button class="door sci" data-go="sci"><div class="k display">과학 <small id="nsci"></small></div><p>실험 · 수학 · 공학 · 보건</p></button>
+      <button class="door hum" data-go="hum"><div class="k display">인문 <small id="nhum"></small></div><p>독서 · 언어 · 교육 · 법 · 경제</p></button>
+      <button class="door art" data-go="art"><div class="k display">예체능 <small id="nart"></small></div><p>미술 · 스포츠 · 댄스</p></button>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="동아리 찾기">
+  <div class="inner">
+    <div class="seg" role="group" aria-label="분야">
+      <button data-f="all" aria-pressed="true">전체</button>
+      <button data-f="sci" aria-pressed="false">과학</button>
+      <button data-f="hum" aria-pressed="false">인문</button>
+      <button data-f="art" aria-pressed="false">예체능</button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="관심 있는 걸 검색해 보세요 (실험, 토론, 댄스…)" aria-label="동아리 검색">
+    </label>
+  </div>
+</nav>
+
+<main class="inner" id="list"></main>
+<p class="empty" id="empty" hidden>검색어에 맞는 동아리가 없어요. 다른 단어로 찾아보세요.</p>
+
+<footer><div class="inner">2026학년도 호남고등학교 정규 동아리 · 동아리 발표대회 영상</div></footer>
+
+<dialog id="player" aria-labelledby="ptitle">
+  <div class="ph">
+    <div class="ttl"><h3 class="display" id="ptitle"></h3><span class="catname" id="pcat"></span></div>
+    <button class="ib" id="prev" aria-label="이전 동아리">◀</button>
+    <button class="ib" id="next" aria-label="다음 동아리">▶</button>
+    <button class="ib" id="close" aria-label="닫기">✕</button>
+  </div>
+  <div class="pbody">
+    <div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="frame" id="frame"></div>
+      <a class="openbtn" id="open" target="_blank" rel="noopener">▶ 새 창에서 크게 보기</a>
+      <a class="subbtn" id="openDrive" target="_blank" rel="noopener">USB에 영상이 없으면 → 인터넷(구글 드라이브)으로 보기</a>
+    </div>
+    <div class="info">
+      <span class="field" id="pfield"></span>
+      <p class="pdesc" id="pdesc"></p>
+      <h4 id="pactsH">이런 활동을 해요</h4>
+      <ul class="acts" id="pacts"></ul>
+      <div class="pbooth" id="pbooth"></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const CATS = {
+  sci:{name:"과학", text:"직접 실험하고, 만들고, 데이터로 확인해요"},
+  hum:{name:"인문", text:"읽고, 말하고, 토론하며 사회를 탐구해요"},
+  art:{name:"예체능", text:"몸과 손으로 표현하고 함께 땀 흘려요"},
+};
+
+/* 동아리 정보: 2026 동아리 계획표 + 각 동아리 연간계획서 기준
+   영상 추가: videos에 {label, id, file} 한 줄. id = 드라이브 주소 .../file/d/【이 부분】/view */
+const CLUBS = [
+  // ── 과학
+  {name:"이각형", cat:"sci", field:"화학·생명과학 융합 실험",
+   desc:"생명과학과 화학 실험을 직접 수행하고, 인공지능으로 결과를 분석하는 학생 주도 연구 동아리입니다.",
+   acts:["주변 환경에서 세균 배양, 그람 염색","대장균 플라스미드 추출과 전기영동","AlphaFold로 단백질 구조 변화 탐구","1학년 아이오딘 시계반응 · 2학년 분광광도계 반응차수 실험"],
+   booth:"BactoSim 세균 간 플라스미드 전달, 크리스탈 바이올렛 반응차수 실험",
+   videos:[{label:"활동 영상",id:"1L8mpRmR0CiYFN7LdffX7_lThzXpbyLAG",file:"이각형 영상.mp4"},{label:"슬라이드",id:"1f3Y04RGvaq-1A23LK9q8_29BD3SfR4E1",file:"이각형 슬라이드.mp4"}]},
+  {name:"라디안", cat:"sci", field:"생명과학·화학 융합 실험",
+   desc:"생명과학실에서 우리 몸과 생명 현상을 실험으로 직접 확인하는 동아리입니다.",
+   acts:["생체 전기 신호 측정 실험","광합성 효율 측정","효소 반응 속도와 온도의 관계","혈류 속도와 점성 계수 측정"],
+   booth:"",
+   videos:[{label:"활동 영상",id:"1wHu3A1loiLj8ylkvkyi84S9HbjkLfSz9",file:"라디안 영상.mp4"},{label:"슬라이드",id:"1WtGpui_mah-AJy7tHqc-J1Sh-Jf9s1Qe",file:"라디안 슬라이드.mp4"}]},
+  {name:"인테거", cat:"sci", field:"물리·화학 융합 · 공학 프로젝트",
+   desc:"센서와 AI로 실제 사회 문제를 해결하는 장치를 만드는 물리·화학 탐구 동아리입니다.",
+   acts:["라이다 센서와 객체 인식 AI로 전동 킥보드를 피하는 스마트 흰지팡이 제작","탄소 양자점 형광 센서로 노후 배관의 철 이온 검출","라즈베리파이 임베디드 시스템, 3D 프린팅 설계","선배와 함께하는 학습·진로 멘토링"],
+   booth:"스마트 흰지팡이 · 노후 배관 진단 시스템 시연",
+   videos:[{label:"발표회 영상",id:"1eLOmFw05UJaJFyvgw69VvAU4klgvbcBj",file:"인테거 동아리 발표회 영상.mp4"},{label:"활동 발표",id:"1qA9bbi7p0wLmkD_bYdfhJ1KZCNhKhDKO",file:"물리·화학 탐구 동아리 大인테거 활동 발표.mp4"}]},
+  {name:"오투", cat:"sci", field:"수학",
+   desc:"퍼즐·보드게임·만들기로 수학을 손으로 탐구하고, AI로 실생활 문제를 푸는 수학 동아리입니다.",
+   acts:["루미큐브·노노그램으로 수열과 패턴 탐구","스파게티 다면체로 트러스 구조 최적화","그래비트랙스, 칼레이도사이클 만들기","수학 착시 실험, 수학 골든벨"],
+   booth:"AI를 활용한 최단 거리 찾기",
+   videos:[{label:"1년 활동 영상",id:"1qvT8-hx0_sjUy3DewMAdYhfPOi1sfmVO",file:"오투 동아리 1년 활동 영상.mp4"},{label:"슬라이드",id:"16tpsDGpDc4dVtGfDRvlCOEwtgLxWR7e3",file:"오투 동아리 활동 슬라이드 영상.mp4"}]},
+  {name:"바이탈", cat:"sci", field:"보건·간호",
+   desc:"간호·보건 분야 진로를 꿈꾸는 학생들이 응급처치와 의료 현장을 미리 경험하는 동아리입니다.",
+   acts:["붕대법·CPR 등 응급처치 실습","환자 사례로 진단 추론해 보기","안락사, AI 의료진 등 생명윤리 토론","투약 5원칙 시뮬레이션, 보건 소식지 제작"],
+   booth:"스포츠 테이핑, 손 소독제 만들기, 상황 카드 응급처치 퀴즈",
+   videos:[{label:"활동 영상",id:"1e9Sm56AVBV9ViDG-owWvX95gamvz92Ow",file:"바이탈 영상.mp4"},{label:"슬라이드",id:"1zxLxv7SvXYS8tg-W7gLlphJ2GIdnmilW",file:"바이탈 슬라이드.mp4"}]},
+  {name:"날아라 드론", cat:"sci", field:"드론 촬영·영상 제작",
+   desc:"드론 조종법을 익혀 직접 하늘에서 촬영하고, 그 영상을 편집해 작품으로 만드는 동아리입니다.",
+   acts:["드론 조종 기초부터 실력 키우기","드론으로 직접 촬영하기","영상 편집 기술 익히고 촬영본 편집","1년 결과물 전시"],
+   booth:"활동 결과물 전시 및 체험",
+   videos:[{label:"활동 영상",id:"1NXJI0LLSBgh-L-frXij1Ir2GC-Wt6VRi",file:"날아라 드론 영상.mp4"},{label:"슬라이드",id:"1wzuFwaw_RehcCSc_YRaMhsDusAkyF-xw",file:"날아라 드론 슬라이드.mp4"}]},
+
+  // ── 인문
+  {name:"세상갈피", cat:"hum", field:"독서토론",
+   desc:"책과 미디어로 우리 사회를 읽고, 생각을 나누는 독서토론 동아리입니다.",
+   acts:["『넛지』『지구 끝의 온실』 등 함께 읽고 토론","카프카 『변신』 독서토론","릴레이 시 쓰기, 드라마 인물 분석","AI 시대 인문학 강연 시청 후 토론"],
+   booth:"자유토론과 나눔 에세이 공유",
+   videos:[{label:"발표회 영상",id:"1wgkWVsbF6akFHpriwwUCD7Fiv5lj1GdV",file:"동아리 발표회 세상갈피 동영상.mp4"},{label:"『변신』 독서토론",id:"1OEIjBnzIX8V8QqjMOHePHV3i3Ni-cyYX",file:"세상갈피 카프카 변신 독서토론 .mp4"}]},
+  {name:"페이지 터너", cat:"hum", field:"영어 회화",
+   desc:"AI와 디지털 미디어로 영어를 '말하고 만드는' 영어 회화 동아리입니다.",
+   acts:["관심 분야로 영어 강연 영상 제작","여섯 단어 시(Six-word poem) 쓰기","영화·뉴스 더빙과 사운드 편집","언어의 문화적 뉘앙스 비교, 미디어 비평"],
+   booth:"활동 결과물 전시 및 체험",
+   videos:[{label:"활동 영상",id:"1GlQWwdbh6WxnoeSPSRmN3pPtsy1CjTu-",file:"페이지 터너 영상.mp4"},{label:"슬라이드",id:"1NM8sWC7rCM71_6a9ECihhW5ZhTcSgXFj",file:"페이지 터너 슬라이드.mp4"}]},
+  {name:"멘토스", cat:"hum", field:"교육 (예비 교사)",
+   desc:"선생님을 꿈꾸는 학생들이 AI 시대의 수업을 직접 설계하고 가르쳐 보는 교육 동아리입니다.",
+   acts:["AI 시대 교육 이슈 토론","교과서 재구성, 친구 대상 멘토링","학생 오개념 사례집 만들기","AI 활용 수업지도안 작성, 15분 모의수업"],
+   booth:"1분 완성! 나만의 AI 디지털 교과서 표지 만들기",
+   videos:[{label:"활동 영상",id:"1XbOGDk587PuNmFaLFP2-DZ9CUiF6zw6O",file:"멘토스 영상.mp4"},{label:"슬라이드",id:"1iUXPo174sLWR4CnQcYrOEUbufECRAfPp",file:"멘토스 슬라이드.mp4"}]},
+  {name:"정글의 법칙", cat:"hum", field:"법",
+   desc:"AI 시대에 생기는 법적·윤리적 딜레마를 모의재판과 토론으로 풀어 보는 법 동아리입니다.",
+   acts:["실제 판례로 모의재판","AI 법률 상담 결과와 판례 비교·분석","과학기술 딜레마 설문조사와 통계 분석","조별 칼럼 쓰고 칼럼집 만들기"],
+   booth:"VR로 체험하는 트롤리 딜레마",
+   videos:[{label:"활동 영상",id:"1EyeYkJPh8KVnvIGElwDBF78hL3J8lFnE",file:"정글의 법칙 영상.mp4"},{label:"슬라이드",id:"1e-dBjgtWBQOTMkuyVsE-oVpU-ICt88iI",file:"정글의 법칙 슬라이드.mp4"}]},
+  {name:"코프", cat:"hum", field:"경영·경제",
+   desc:"학교 주변 상권을 데이터로 분석해 창업을 기획하고, 모의투자로 경제를 배우는 동아리입니다.",
+   acts:["상권정보시스템과 AI로 우리 동네 상권 분석","타깃 고객 설정, 린 캔버스로 창업 아이템 기획","재무제표 읽기, 기업 가치 분석","모의주식 투자와 매매 일지 분석"],
+   booth:"",
+   videos:[{label:"활동 영상",id:"1xH4Zg2W18HNwghFSep_lwXA4wrj74qgH",file:"코프 영상.mp4"},{label:"슬라이드",id:"17QxNA-0OOlRGW8wI8S0c6PcgtY9Qtygf",file:"코프 슬라이드.mp4"}]},
+  {name:"MAP", cat:"hum", field:"홍보·마케팅",
+   desc:"홍보와 마케팅을 주제로 활동하는 동아리입니다.",
+   acts:[], booth:"",
+   videos:[{label:"활동 영상",id:"1FghWEqpyAa5XFsualnD1beyUzwCXGc7R",file:"MAP 동아리 영상.mp4"},{label:"슬라이드",id:"18UiMIUezx7wZA9-O9uwK7ewKer6CMXvZ",file:"MAP 동아리 슬라이드.mp4"}]},
+
+  // ── 예체능
+  {name:"호미동", cat:"art", field:"미술·애니메이션",
+   desc:"각자 탐구 주제를 정해 1년 동안 자기만의 작품을 완성하는 미술 동아리입니다.",
+   acts:["나만의 주제 정하고 스케치","색연필·물감·마카·소묘 등 다양한 채색","한 해 동안 작품 완성하기"],
+   booth:"1년 동안 그린 작품 소개와 체험",
+   videos:[{label:"슬라이드",id:"18ZR2S7IQZ0U_Z1UjvmTzFlAv-YmnUFsa",file:"호미동 슬라이드.mp4"}]},
+  {name:"오선지", cat:"art", field:"농구",
+   desc:"농구 기본기부터 팀 전술까지 익히고, 경기 속 과학 원리도 탐구하는 농구 동아리입니다.",
+   acts:["드리블·패스·슛 기본기와 팀 전술 훈련","경기 기록(속도·성공률) 데이터 분석","슛의 포물선과 공 회전 원리 탐구","체육 관련 진로 탐색"],
+   booth:"1대1 · 3점슛 콘테스트",
+   videos:[{label:"슬라이드",id:"1hTBqpIq9fMQmZF-oK3QtDUlef2PA6wX7",file:"오선지 슬라이드.mp4"}]},
+  {name:"포아탄", cat:"art", field:"복싱",
+   desc:"줄넘기·달리기로 체력을 기르고 복싱 기본기를 제대로 배우는 복싱 동아리입니다.",
+   acts:["스텝과 기본 동작","미트·샌드백 훈련, 스파링","체력 훈련과 야외 운동"],
+   booth:"탭볼 만들기",
+   videos:[{label:"슬라이드",id:"1aRj_3hlhiy_e3B5lPpP1iZZMgTWCbOTv",file:"포아탄 슬라이드.mp4"}]},
+  {name:"페이즈", cat:"art", field:"방송댄스",
+   desc:"K-pop과 스트릿 댄스를 배우고 무대에 서는 방송댄스 동아리입니다.",
+   acts:["아이솔레이션·힙합·왁킹·락킹 기본기","학교 축제 무대 준비","학산 공연 연습"],
+   booth:"발표회 축하 공연",
+   videos:[{label:"슬라이드",id:"1L7WPPjV53tX2J5Ygrb43_8v2UCLXnz_C",file:"페이즈 댄스 슬라이드.mp4"}]},
+];
+
+const $=s=>document.querySelector(s);
+const dlg=$("#player");
+let filter="all", visible=[], cur=0, curVid=0;
+const viewUrl=id=>`https://drive.google.com/file/d/${id}/view`;
+/* USB 버전: 이 HTML 옆 videos 폴더의 영상을 바로 재생. 파일이 없으면 구글 드라이브로 자동 전환 */
+const VIDEO_DIR="videos/";
+const localUrl=f=>VIDEO_DIR+encodeURIComponent(f);
+function useDrive(v){
+  const f=document.createElement("iframe");
+  f.src=`https://drive.google.com/file/d/${v.id}/preview`;
+  f.allow="autoplay; fullscreen"; f.allowFullscreen=true; f.title=v.file;
+  $("#frame").replaceChildren(f);
+  $("#open").href=viewUrl(v.id);
+}
+const thumbUrl=id=>`https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+function el(tag,cls,text){const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
+
+for(const k of Object.keys(CATS)) $("#n"+k).textContent=CLUBS.filter(c=>c.cat===k).length+"개";
+$("#sClubs").textContent=CLUBS.length;
+$("#sVids").textContent=CLUBS.reduce((n,c)=>n+c.videos.length,0);
+
+function card(c,idx){
+  const b=el("button","card "+c.cat); b.type="button";
+  b.setAttribute("aria-label",`${c.name} — ${c.field} 영상 보기`);
+  const t=el("div","thumb");
+  t.append(el("span","mono display",c.name[0]));
+  const img=new Image(); img.alt=""; img.loading="lazy"; img.referrerPolicy="no-referrer";
+  img.onerror=()=>img.remove(); img.src=thumbUrl(c.videos[0].id);
+  t.append(img, el("span","tag",c.field), el("span","cnt",`영상 ${c.videos.length}`), el("span","name display",c.name), el("span","play"));
+  const body=el("div","cbody");
+  body.append(el("p","desc",c.desc));
+  if(c.booth){const bo=el("div","booth"); bo.append(el("b",null,"발표회 부스"), el("span",null,c.booth)); body.append(bo);}
+  b.append(t,body);
+  b.onclick=()=>open(idx);
+  return b;
+}
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=$("#list"); list.innerHTML=""; visible=[];
+  for(const key of Object.keys(CATS)){
+    if(filter!=="all" && filter!==key) continue;
+    const clubs=CLUBS.filter(c=>c.cat===key && (!q ||
+      [c.name,c.field,c.desc,c.booth,...c.acts,CATS[key].name].join(" ").toLowerCase().includes(q)));
+    if(!clubs.length) continue;
+    const sec=el("section","cat "+key); sec.id="cat-"+key;
+    const head=el("div","cat-head");
+    head.append(el("h2","display",CATS[key].name), el("p",null,`${CATS[key].text} · ${clubs.length}개 동아리`));
+    const grid=el("div","grid");
+    clubs.forEach(c=>grid.append(card(c, visible.push(c)-1)));
+    sec.append(head,grid); list.append(sec);
+  }
+  $("#empty").hidden=visible.length>0;
+}
+
+function open(i){cur=i;curVid=0;show();if(!dlg.open)dlg.showModal();}
+function show(){
+  const c=visible[cur];
+  dlg.className=c.cat;
+  $("#ptitle").textContent=c.name;
+  $("#pcat").textContent=CATS[c.cat].name;
+  $("#pfield").textContent=c.field;
+  $("#pdesc").textContent=c.desc;
+  const ul=$("#pacts"); ul.innerHTML="";
+  c.acts.forEach(a=>ul.append(el("li",null,a)));
+  $("#pactsH").hidden=ul.hidden=!c.acts.length;
+  const booth=$("#pbooth"); booth.innerHTML="";
+  booth.hidden=!c.booth;
+  if(c.booth) booth.append(el("b",null,"발표회 체험 부스"), document.createTextNode(c.booth));
+  const tabs=$("#tabs"); tabs.innerHTML="";
+  c.videos.forEach((v,j)=>{
+    const t=el("button","tab",v.label); t.setAttribute("role","tab");
+    t.setAttribute("aria-selected",j===curVid); t.onclick=()=>{curVid=j;show();};
+    tabs.append(t);
+  });
+  tabs.hidden=c.videos.length<2;
+  const v=c.videos[curVid];
+  const local=localUrl(v.file);
+  const vid=document.createElement("video");
+  vid.controls=true; vid.preload="metadata"; vid.playsInline=true; vid.title=v.file;
+  vid.addEventListener("error",()=>useDrive(v),{once:true});
+  vid.src=local;
+  $("#frame").replaceChildren(vid);
+  $("#open").href=local;
+  $("#openDrive").href=viewUrl(v.id);
+}
+function step(d){cur=(cur+d+visible.length)%visible.length;curVid=0;show();}
+
+$("#prev").onclick=()=>step(-1);
+$("#next").onclick=()=>step(1);
+$("#close").onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>$("#frame").replaceChildren());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+document.addEventListener("keydown",e=>{if(!dlg.open)return; if(e.key==="ArrowLeft")step(-1); if(e.key==="ArrowRight")step(1);});
+$("#q").addEventListener("input",render);
+function setFilter(f){
+  filter=f;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));
+  render();
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+document.querySelectorAll(".door").forEach(d=>d.onclick=()=>{
+  setFilter("all");
+  document.getElementById("cat-"+d.dataset.go)?.scrollIntoView({behavior:"smooth"});
+});
+render();
+</script>
+</body>
+</html>
