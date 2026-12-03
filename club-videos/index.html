@@ -121,6 +121,18 @@ dialog[open]{animation:pop .25s cubic-bezier(.2,.8,.2,1)}
 .tab[aria-selected="true"]{background:linear-gradient(90deg,var(--c1),var(--c2));border-color:transparent;color:#fff}
 .frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 50px -20px color-mix(in srgb,var(--c1) 60%,transparent)}
 .frame iframe{width:100%;height:100%;border:0}
+.frame:has(.consent){aspect-ratio:auto}
+.asking .openbtn,.asking .hint{display:none}
+.consent{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 18px;text-align:center;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c1) 35%,#000),#000 75%)}
+.consent .ic{font-size:34px;line-height:1}
+.consent h5{margin:0;font-size:clamp(17px,2.4vw,21px);color:#fff}
+.consent p{margin:0;font-size:14px;color:#cfd3f7;max-width:420px}
+.consent p b{color:#fff}
+.consent .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.consent button{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.consent .yes{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff}
+.consent .always{background:rgba(255,255,255,.1);color:#e4e6ff;border:1px solid rgba(255,255,255,.2)}
+.tab small{opacity:.75;font-weight:500;margin-left:4px}
 .openbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;text-decoration:none;font-weight:800;font-size:16px;transition:filter .2s}
 .openbtn:hover{filter:brightness(1.1)}
 .hint{font-size:12.5px;color:#8d92b8;margin:8px 0 0;text-align:center}
@@ -302,6 +314,55 @@ const $=s=>document.querySelector(s);
 const dlg=$("#player");
 let filter="all", visible=[], cur=0, curVid=0;
 const viewUrl=id=>`https://drive.google.com/file/d/${id}/view`;
+
+/* ── 모바일 데이터 안내: 와이파이가 아닐 수 있는 휴대폰에서는 재생 전에 한 번 묻는다 */
+const SIZE={ // 드라이브 원본 파일 크기(바이트). 실제 재생은 화질 조절로 이보다 적게 쓸 수 있음
+"1eLOmFw05UJaJFyvgw69VvAU4klgvbcBj":111200476,"1qA9bbi7p0wLmkD_bYdfhJ1KZCNhKhDKO":6055972,"1hTBqpIq9fMQmZF-oK3QtDUlef2PA6wX7":1250006,
+"1L7WPPjV53tX2J5Ygrb43_8v2UCLXnz_C":1670580,"1iUXPo174sLWR4CnQcYrOEUbufECRAfPp":4560537,"1XbOGDk587PuNmFaLFP2-DZ9CUiF6zw6O":54974921,
+"16tpsDGpDc4dVtGfDRvlCOEwtgLxWR7e3":15248545,"1qvT8-hx0_sjUy3DewMAdYhfPOi1sfmVO":139519954,"1e-dBjgtWBQOTMkuyVsE-oVpU-ICt88iI":6814059,
+"1EyeYkJPh8KVnvIGElwDBF78hL3J8lFnE":101085610,"1e9Sm56AVBV9ViDG-owWvX95gamvz92Ow":56740250,"17QxNA-0OOlRGW8wI8S0c6PcgtY9Qtygf":3496717,
+"18ZR2S7IQZ0U_Z1UjvmTzFlAv-YmnUFsa":10590877,"1zxLxv7SvXYS8tg-W7gLlphJ2GIdnmilW":5624993,"1xH4Zg2W18HNwghFSep_lwXA4wrj74qgH":41056722,
+"1aRj_3hlhiy_e3B5lPpP1iZZMgTWCbOTv":160215647,"18UiMIUezx7wZA9-O9uwK7ewKer6CMXvZ":1932823,"1GlQWwdbh6WxnoeSPSRmN3pPtsy1CjTu-":24649221,
+"1NM8sWC7rCM71_6a9ECihhW5ZhTcSgXFj":6079225,"1FghWEqpyAa5XFsualnD1beyUzwCXGc7R":46686591,"1OEIjBnzIX8V8QqjMOHePHV3i3Ni-cyYX":7369968,
+"1wgkWVsbF6akFHpriwwUCD7Fiv5lj1GdV":122554394,"1wHu3A1loiLj8ylkvkyi84S9HbjkLfSz9":123943182,"1f3Y04RGvaq-1A23LK9q8_29BD3SfR4E1":6432854,
+"1L8mpRmR0CiYFN7LdffX7_lThzXpbyLAG":76743196,"1WtGpui_mah-AJy7tHqc-J1Sh-Jf9s1Qe":7866245,"1NXJI0LLSBgh-L-frXij1Ir2GC-Wt6VRi":25830929,
+"1wzuFwaw_RehcCSc_YRaMhsDusAkyF-xw":5925205};
+const mb=id=>{const m=SIZE[id]/1e6; return m<10? m.toFixed(1)+"MB" : Math.round(m)+"MB";};
+let dataOK=false;
+try{ dataOK=sessionStorage.getItem("dataOK")==="1"; }catch(e){}
+function connType(){const c=navigator.connection; return c? (c.type||"") : "";}
+function needConsent(){
+  if(dataOK) return false;
+  const c=navigator.connection, t=connType();
+  if(t==="wifi"||t==="ethernet") return !!(c&&c.saveData);
+  if(t==="cellular") return true;
+  // 연결 종류를 알 수 없는 기기(아이폰 등): 휴대폰·태블릿이면 묻는다
+  return matchMedia("(pointer:coarse)").matches;
+}
+function askConsent(v){
+  const box=el("div","consent");
+  const cell=connType()==="cellular";
+  box.append(el("div","ic","📶"),
+    el("h5",null, cell? "지금 모바일 데이터로 연결돼 있어요" : "와이파이에 연결돼 있나요?"));
+  const p=el("p");
+  p.append(document.createTextNode("이 영상은 "), el("b",null, SIZE[v.id]? `최대 약 ${mb(v.id)}` : "용량이 큰 편"),
+    document.createTextNode(" 입니다. 와이파이가 아니면 데이터 요금이 나갈 수 있어요."));
+  const row=el("div","row");
+  const yes=el("button","yes","▶ 재생하기"); yes.onclick=()=>playDrive(v);
+  const always=el("button","always","계속 보기 (다시 묻지 않기)");
+  always.onclick=()=>{dataOK=true; try{sessionStorage.setItem("dataOK","1");}catch(e){} playDrive(v);};
+  row.append(yes,always);
+  box.append(p,row);
+  $("#frame").replaceChildren(box);
+  dlg.classList.add("asking");
+}
+function playDrive(v){
+  dlg.classList.remove("asking");
+  const f=document.createElement("iframe");
+  f.src=`https://drive.google.com/file/d/${v.id}/preview`;
+  f.allow="autoplay; fullscreen"; f.allowFullscreen=true; f.title=v.file;
+  $("#frame").replaceChildren(f);
+}
 const thumbUrl=id=>`https://drive.google.com/thumbnail?id=${id}&sz=w800`;
 function el(tag,cls,text){const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
 
@@ -360,16 +421,14 @@ function show(){
   const tabs=$("#tabs"); tabs.innerHTML="";
   c.videos.forEach((v,j)=>{
     const t=el("button","tab",v.label); t.setAttribute("role","tab");
+    if(SIZE[v.id]) t.append(el("small",null,mb(v.id)));
     t.setAttribute("aria-selected",j===curVid); t.onclick=()=>{curVid=j;show();};
     tabs.append(t);
   });
   tabs.hidden=c.videos.length<2;
   const v=c.videos[curVid];
-  const f=document.createElement("iframe");
-  f.src=`https://drive.google.com/file/d/${v.id}/preview`;
-  f.allow="autoplay; fullscreen"; f.allowFullscreen=true; f.title=v.file;
-  $("#frame").replaceChildren(f);
   $("#open").href=viewUrl(v.id);
+  if(needConsent()) askConsent(v); else playDrive(v);
 }
 function step(d){cur=(cur+d+visible.length)%visible.length;curVid=0;show();}
 
