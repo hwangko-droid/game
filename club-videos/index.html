@@ -3,84 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 동아리 발표 영상관</title>
+<title>호남고 동아리 영상관</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f4ef; --surface:#ffffff; --ink:#1d1b18; --muted:#6b665d; --line:#e4dfd4;
-  --accent:#c2410c; --accent-soft:#fde7d9; --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06);
+  --accent:#c2410c; --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06);
+  --sci:#0f766e; --sci-soft:#d5f0ec;
+  --hum:#7c3aed; --hum-soft:#ece4fd;
+  --art:#c2410c; --art-soft:#fde7d9;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#15140f; --surface:#1f1d18; --ink:#f1ede4; --muted:#a39d90; --line:#34302a;
-    --accent:#fb923c; --accent-soft:#3a2416; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+    --accent:#fb923c; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+    --sci:#5eead4; --sci-soft:#123430; --hum:#c4b5fd; --hum-soft:#2a2140; --art:#fdba74; --art-soft:#3a2416;
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.55}
 .wrap{max-width:1180px;margin:0 auto;padding:32px 16px 64px}
 header h1{font-size:clamp(26px,4.5vw,40px);font-weight:900;margin:0;letter-spacing:-.02em}
 header p{margin:6px 0 0;color:var(--muted)}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 20px}
-.search{flex:1 1 240px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:24px 0 8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.search{flex:1 1 220px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.count{color:var(--muted);font-size:14px;margin-left:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .15s}
-.card:hover,.card:focus-visible{transform:translateY(-3px);outline:2px solid var(--accent);outline-offset:2px}
-.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--accent-soft),var(--line));position:relative;display:grid;place-items:center;overflow:hidden}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.thumb .initial{font-size:42px;font-weight:900;color:var(--accent);opacity:.8}
-.play{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
-.play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
-.body{padding:14px 16px 16px}
-.body h2{font-size:18px;margin:0 0 4px}
-.body .sub{color:var(--muted);font-size:13px;margin:0 0 10px;min-height:1.5em}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+section.cat{margin-top:28px}
+section.cat h2{display:flex;align-items:baseline;gap:10px;font-size:22px;margin:0 0 4px}
+section.cat h2 small{font-size:14px;color:var(--muted);font-weight:400}
+section.cat > p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;box-shadow:var(--shadow);cursor:pointer;text-align:left;padding:16px;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);outline:2px solid var(--c);outline-offset:2px}
+.card h3{margin:0;font-size:20px}
+.field{display:inline-block;font-size:12.5px;font-weight:700;color:var(--c);background:var(--cs);padding:3px 9px;border-radius:6px;align-self:flex-start}
+.card .desc{margin:0;font-size:14.5px}
+.card .more{margin-top:auto;font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.card .more b{color:var(--c)}
+.sci{--c:var(--sci);--cs:var(--sci-soft)} .hum{--c:var(--hum);--cs:var(--hum-soft)} .art{--c:var(--art);--cs:var(--art-soft)}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 
-/* player */
-dialog{border:none;padding:0;width:min(1100px,100vw - 24px);max-height:calc(100vh - 24px);background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog{border:none;padding:0;width:min(1080px,100vw - 16px);max-height:calc(100dvh - 16px);background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(10,9,7,.75)}
-.ph{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.ph h3{margin:0;font-size:18px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.icon-btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0}
+.ph{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:2}
+.ph h3{margin:0;font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 11px;font:inherit;cursor:pointer}
+.pbody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;padding:14px}
+@media (max-width:820px){.pbody{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .tab{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
-.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.stage{padding:12px 16px 16px}
+.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
 .frame{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
 .frame iframe{width:100%;height:100%;border:0}
-.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-.pf a{color:var(--accent)}
+.openbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:12px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:700}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0;text-align:center}
+.info h4{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:500}
+.info .desc{margin:8px 0 14px}
+.info ul{margin:0 0 14px;padding-left:18px}
+.info li{margin:3px 0;font-size:14.5px}
+.booth{background:var(--cs);border-radius:10px;padding:10px 12px;font-size:14px}
+.booth b{color:var(--c)}
 footer{margin-top:40px;color:var(--muted);font-size:13px}
-@media (max-width:600px){.count{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>2026 동아리 발표 영상관</h1>
-    <p>동아리 카드를 누르면 바로 재생됩니다. 활동 영상과 슬라이드 영상은 창 위쪽 탭으로 바꿔 볼 수 있어요.</p>
+    <h1>호남고 동아리 영상관</h1>
+    <p>선배들이 1년 동안 무엇을 했는지 직접 만든 영상으로 보세요. 동아리를 누르면 소개와 영상이 함께 나옵니다.</p>
   </header>
 
   <div class="bar">
-    <input class="search" id="q" type="search" placeholder="동아리 이름으로 찾기 (예: 라디안, 독서)">
+    <input class="search" id="q" type="search" placeholder="동아리·관심 분야로 찾기 (예: 실험, 토론, 댄스)">
     <button class="chip" data-f="all" aria-pressed="true">전체</button>
-    <button class="chip" data-f="영상" aria-pressed="false">활동 영상 있음</button>
-    <button class="chip" data-f="슬라이드" aria-pressed="false">슬라이드 있음</button>
-    <span class="count" id="count"></span>
+    <button class="chip" data-f="sci" aria-pressed="false">과학</button>
+    <button class="chip" data-f="hum" aria-pressed="false">인문</button>
+    <button class="chip" data-f="art" aria-pressed="false">예체능</button>
   </div>
 
-  <main class="grid" id="grid"></main>
+  <main id="list"></main>
   <p class="empty" id="empty" hidden>찾는 동아리가 없습니다.</p>
 
-  <footer>
-    영상이 바로 재생되지 않으면 아래 「드라이브에서 열기」를 눌러 보세요.
-  </footer>
+  <footer>2026학년도 호남고등학교 정규 동아리 · 동아리 발표대회 영상</footer>
 </div>
 
 <dialog id="player" aria-labelledby="ptitle">
@@ -90,122 +96,184 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <button class="icon-btn" id="next" aria-label="다음 동아리">▶</button>
     <button class="icon-btn" id="close" aria-label="닫기">✕</button>
   </div>
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="stage">
-    <div class="frame" id="frame"></div>
-    <div class="pf"><span id="fname"></span><a id="open" target="_blank" rel="noopener">드라이브에서 열기 ↗</a></div>
+  <div class="pbody" id="pbody">
+    <div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="frame" id="frame"></div>
+      <a class="openbtn" id="open" target="_blank" rel="noopener">▶ 새 창에서 크게 보기</a>
+      <p class="hint">영상이 안 나오거나 검은 화면이면 위 버튼을 누르세요.</p>
+    </div>
+    <div class="info">
+      <span class="field" id="pfield"></span>
+      <p class="desc" id="pdesc"></p>
+      <h4>이런 활동을 해요</h4>
+      <ul id="pacts"></ul>
+      <div class="booth" id="pbooth"></div>
+    </div>
   </div>
 </dialog>
 
 <script>
-/* 영상 목록: 새 영상이 생기면 여기 한 줄씩 추가하면 됩니다.
-   id = 구글 드라이브 파일 주소 .../file/d/【이 부분】/view  */
+const CATS = {
+  sci:{name:"과학", sub:"실험·수학·공학·보건", text:"직접 실험하고, 만들고, 데이터로 확인하는 동아리"},
+  hum:{name:"인문", sub:"독서·언어·교육·법·경제", text:"읽고, 말하고, 토론하며 사회를 탐구하는 동아리"},
+  art:{name:"예체능", sub:"미술·스포츠·댄스", text:"몸과 손으로 표현하고 함께 땀 흘리는 동아리"},
+};
+
+/* 동아리 정보: 2026 동아리 계획표 + 각 동아리 연간계획서 기준
+   영상 추가: videos에 {label, id, file} 한 줄. id = 드라이브 주소 .../file/d/【이 부분】/view */
 const CLUBS = [
-  {name:"라디안", sub:"", videos:[
-    {label:"활동 영상", kind:"영상", id:"1wHu3A1loiLj8ylkvkyi84S9HbjkLfSz9", file:"라디안 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"1WtGpui_mah-AJy7tHqc-J1Sh-Jf9s1Qe", file:"라디안 슬라이드.mp4"}]},
-  {name:"이각형", sub:"", videos:[
-    {label:"활동 영상", kind:"영상", id:"1L8mpRmR0CiYFN7LdffX7_lThzXpbyLAG", file:"이각형 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"1f3Y04RGvaq-1A23LK9q8_29BD3SfR4E1", file:"이각형 슬라이드.mp4"}]},
-  {name:"인테거", sub:"물리·화학 탐구 동아리 大인테거", videos:[
-    {label:"발표회 영상", kind:"영상", id:"1eLOmFw05UJaJFyvgw69VvAU4klgvbcBj", file:"인테거 동아리 발표회 영상.mp4"},
-    {label:"활동 발표", kind:"슬라이드", id:"1qA9bbi7p0wLmkD_bYdfhJ1KZCNhKhDKO", file:"물리·화학 탐구 동아리 大인테거 활동 발표.mp4"}]},
-  {name:"세상갈피", sub:"독서토론 · 카프카 『변신』", videos:[
-    {label:"발표회 영상", kind:"영상", id:"1wgkWVsbF6akFHpriwwUCD7Fiv5lj1GdV", file:"동아리 발표회 세상갈피 동영상.mp4"},
-    {label:"『변신』 독서토론", kind:"영상", id:"1OEIjBnzIX8V8QqjMOHePHV3i3Ni-cyYX", file:"세상갈피 카프카 변신 독서토론 .mp4"}]},
-  {name:"페이지 터너", sub:"", videos:[
-    {label:"활동 영상", kind:"영상", id:"1GlQWwdbh6WxnoeSPSRmN3pPtsy1CjTu-", file:"페이지 터너 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"1NM8sWC7rCM71_6a9ECihhW5ZhTcSgXFj", file:"페이지 터너 슬라이드.mp4"}]},
-  {name:"MAP", sub:"", videos:[
-    {label:"활동 영상", kind:"영상", id:"1FghWEqpyAa5XFsualnD1beyUzwCXGc7R", file:"MAP 동아리 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"18UiMIUezx7wZA9-O9uwK7ewKer6CMXvZ", file:"MAP 동아리 슬라이드.mp4"}]},
-  {name:"오투", sub:"", videos:[
-    {label:"1년 활동 영상", kind:"영상", id:"1qvT8-hx0_sjUy3DewMAdYhfPOi1sfmVO", file:"오투 동아리 1년 활동 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"16tpsDGpDc4dVtGfDRvlCOEwtgLxWR7e3", file:"오투 동아리 활동 슬라이드 영상.mp4"}]},
-  {name:"멘토스", sub:"", videos:[
-    {label:"활동 영상", kind:"영상", id:"1XbOGDk587PuNmFaLFP2-DZ9CUiF6zw6O", file:"멘토스 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"1iUXPo174sLWR4CnQcYrOEUbufECRAfPp", file:"멘토스 슬라이드.mp4"}]},
-  {name:"정글의 법칙", sub:"", videos:[
-    {label:"활동 영상", kind:"영상", id:"1EyeYkJPh8KVnvIGElwDBF78hL3J8lFnE", file:"정글의 법칙 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"1e-dBjgtWBQOTMkuyVsE-oVpU-ICt88iI", file:"정글의 법칙 슬라이드.mp4"}]},
-  {name:"바이탈", sub:"", videos:[
-    {label:"활동 영상", kind:"영상", id:"1e9Sm56AVBV9ViDG-owWvX95gamvz92Ow", file:"바이탈 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"1zxLxv7SvXYS8tg-W7gLlphJ2GIdnmilW", file:"바이탈 슬라이드.mp4"}]},
-  {name:"코프", sub:"", videos:[
-    {label:"활동 영상", kind:"영상", id:"1xH4Zg2W18HNwghFSep_lwXA4wrj74qgH", file:"코프 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"17QxNA-0OOlRGW8wI8S0c6PcgtY9Qtygf", file:"코프 슬라이드.mp4"}]},
-  {name:"날아라 드론", sub:"1년 활동 발표", videos:[
-    {label:"활동 영상", kind:"영상", id:"1NXJI0LLSBgh-L-frXij1Ir2GC-Wt6VRi", file:"날아라 드론 영상.mp4"},
-    {label:"슬라이드", kind:"슬라이드", id:"1wzuFwaw_RehcCSc_YRaMhsDusAkyF-xw", file:"날아라 드론 슬라이드.mp4"}]},
-  {name:"포아탄", sub:"", videos:[
-    {label:"슬라이드", kind:"슬라이드", id:"1aRj_3hlhiy_e3B5lPpP1iZZMgTWCbOTv", file:"포아탄 슬라이드.mp4"}]},
-  {name:"호미동", sub:"", videos:[
-    {label:"슬라이드", kind:"슬라이드", id:"18ZR2S7IQZ0U_Z1UjvmTzFlAv-YmnUFsa", file:"호미동 슬라이드.mp4"}]},
-  {name:"오선지", sub:"", videos:[
-    {label:"슬라이드", kind:"슬라이드", id:"1hTBqpIq9fMQmZF-oK3QtDUlef2PA6wX7", file:"오선지 슬라이드.mp4"}]},
-  {name:"페이즈 댄스", sub:"", videos:[
-    {label:"슬라이드", kind:"슬라이드", id:"1L7WPPjV53tX2J5Ygrb43_8v2UCLXnz_C", file:"페이즈 댄스 슬라이드.mp4"}]},
+  // ── 과학
+  {name:"이각형", cat:"sci", field:"화학·생명과학 융합 실험",
+   desc:"생명과학과 화학 실험을 직접 수행하고, 인공지능으로 결과를 분석하는 학생 주도 연구 동아리입니다.",
+   acts:["주변 환경에서 세균 배양, 그람 염색","대장균 플라스미드 추출과 전기영동","AlphaFold로 단백질 구조 변화 탐구","1학년 아이오딘 시계반응 · 2학년 분광광도계 반응차수 실험"],
+   booth:"BactoSim 세균 간 플라스미드 전달, 크리스탈 바이올렛 반응차수 실험",
+   videos:[{label:"활동 영상",id:"1L8mpRmR0CiYFN7LdffX7_lThzXpbyLAG",file:"이각형 영상.mp4"},{label:"슬라이드",id:"1f3Y04RGvaq-1A23LK9q8_29BD3SfR4E1",file:"이각형 슬라이드.mp4"}]},
+  {name:"라디안", cat:"sci", field:"생명과학·화학 융합 실험",
+   desc:"생명과학실에서 우리 몸과 생명 현상을 실험으로 직접 확인하는 동아리입니다.",
+   acts:["생체 전기 신호 측정 실험","광합성 효율 측정","효소 반응 속도와 온도의 관계","혈류 속도와 점성 계수 측정"],
+   booth:"",
+   videos:[{label:"활동 영상",id:"1wHu3A1loiLj8ylkvkyi84S9HbjkLfSz9",file:"라디안 영상.mp4"},{label:"슬라이드",id:"1WtGpui_mah-AJy7tHqc-J1Sh-Jf9s1Qe",file:"라디안 슬라이드.mp4"}]},
+  {name:"인테거", cat:"sci", field:"물리·화학 융합 · 공학 프로젝트",
+   desc:"센서와 AI로 실제 사회 문제를 해결하는 장치를 만드는 물리·화학 탐구 동아리입니다.",
+   acts:["라이다 센서와 객체 인식 AI로 전동 킥보드를 피하는 스마트 흰지팡이 제작","탄소 양자점 형광 센서로 노후 배관의 철 이온 검출","라즈베리파이 임베디드 시스템, 3D 프린팅 설계","선배와 함께하는 학습·진로 멘토링"],
+   booth:"스마트 흰지팡이 · 노후 배관 진단 시스템 시연",
+   videos:[{label:"발표회 영상",id:"1eLOmFw05UJaJFyvgw69VvAU4klgvbcBj",file:"인테거 동아리 발표회 영상.mp4"},{label:"활동 발표",id:"1qA9bbi7p0wLmkD_bYdfhJ1KZCNhKhDKO",file:"물리·화학 탐구 동아리 大인테거 활동 발표.mp4"}]},
+  {name:"오투", cat:"sci", field:"수학",
+   desc:"퍼즐·보드게임·만들기로 수학을 손으로 탐구하고, AI로 실생활 문제를 푸는 수학 동아리입니다.",
+   acts:["루미큐브·노노그램으로 수열과 패턴 탐구","스파게티 다면체로 트러스 구조 최적화","그래비트랙스, 칼레이도사이클 만들기","수학 착시 실험, 수학 골든벨"],
+   booth:"AI를 활용한 최단 거리 찾기",
+   videos:[{label:"1년 활동 영상",id:"1qvT8-hx0_sjUy3DewMAdYhfPOi1sfmVO",file:"오투 동아리 1년 활동 영상.mp4"},{label:"슬라이드",id:"16tpsDGpDc4dVtGfDRvlCOEwtgLxWR7e3",file:"오투 동아리 활동 슬라이드 영상.mp4"}]},
+  {name:"바이탈", cat:"sci", field:"보건·간호",
+   desc:"간호·보건 분야 진로를 꿈꾸는 학생들이 응급처치와 의료 현장을 미리 경험하는 동아리입니다.",
+   acts:["붕대법·CPR 등 응급처치 실습","환자 사례로 진단 추론해 보기","안락사, AI 의료진 등 생명윤리 토론","투약 5원칙 시뮬레이션, 보건 소식지 제작"],
+   booth:"스포츠 테이핑, 손 소독제 만들기, 상황 카드 응급처치 퀴즈",
+   videos:[{label:"활동 영상",id:"1e9Sm56AVBV9ViDG-owWvX95gamvz92Ow",file:"바이탈 영상.mp4"},{label:"슬라이드",id:"1zxLxv7SvXYS8tg-W7gLlphJ2GIdnmilW",file:"바이탈 슬라이드.mp4"}]},
+  {name:"날아라 드론", cat:"sci", field:"드론 촬영·영상 제작",
+   desc:"드론 조종법을 익혀 직접 하늘에서 촬영하고, 그 영상을 편집해 작품으로 만드는 동아리입니다.",
+   acts:["드론 조종 기초부터 실력 키우기","드론으로 직접 촬영하기","영상 편집 기술 익히고 촬영본 편집","1년 결과물 전시"],
+   booth:"활동 결과물 전시 및 체험",
+   videos:[{label:"활동 영상",id:"1NXJI0LLSBgh-L-frXij1Ir2GC-Wt6VRi",file:"날아라 드론 영상.mp4"},{label:"슬라이드",id:"1wzuFwaw_RehcCSc_YRaMhsDusAkyF-xw",file:"날아라 드론 슬라이드.mp4"}]},
+
+  // ── 인문
+  {name:"세상갈피", cat:"hum", field:"독서토론",
+   desc:"책과 미디어로 우리 사회를 읽고, 생각을 나누는 독서토론 동아리입니다.",
+   acts:["『넛지』『지구 끝의 온실』 등 함께 읽고 토론","카프카 『변신』 독서토론","릴레이 시 쓰기, 드라마 인물 분석","AI 시대 인문학 강연 시청 후 토론"],
+   booth:"자유토론과 나눔 에세이 공유",
+   videos:[{label:"발표회 영상",id:"1wgkWVsbF6akFHpriwwUCD7Fiv5lj1GdV",file:"동아리 발표회 세상갈피 동영상.mp4"},{label:"『변신』 독서토론",id:"1OEIjBnzIX8V8QqjMOHePHV3i3Ni-cyYX",file:"세상갈피 카프카 변신 독서토론 .mp4"}]},
+  {name:"페이지 터너", cat:"hum", field:"영어 회화",
+   desc:"AI와 디지털 미디어로 영어를 '말하고 만드는' 영어 회화 동아리입니다.",
+   acts:["관심 분야로 영어 강연 영상 제작","여섯 단어 시(Six-word poem) 쓰기","영화·뉴스 더빙과 사운드 편집","언어의 문화적 뉘앙스 비교, 미디어 비평"],
+   booth:"활동 결과물 전시 및 체험",
+   videos:[{label:"활동 영상",id:"1GlQWwdbh6WxnoeSPSRmN3pPtsy1CjTu-",file:"페이지 터너 영상.mp4"},{label:"슬라이드",id:"1NM8sWC7rCM71_6a9ECihhW5ZhTcSgXFj",file:"페이지 터너 슬라이드.mp4"}]},
+  {name:"멘토스", cat:"hum", field:"교육 (예비 교사)",
+   desc:"선생님을 꿈꾸는 학생들이 AI 시대의 수업을 직접 설계하고 가르쳐 보는 교육 동아리입니다.",
+   acts:["AI 시대 교육 이슈 토론","교과서 재구성, 친구 대상 멘토링","학생 오개념 사례집 만들기","AI 활용 수업지도안 작성, 15분 모의수업"],
+   booth:"1분 완성! 나만의 AI 디지털 교과서 표지 만들기",
+   videos:[{label:"활동 영상",id:"1XbOGDk587PuNmFaLFP2-DZ9CUiF6zw6O",file:"멘토스 영상.mp4"},{label:"슬라이드",id:"1iUXPo174sLWR4CnQcYrOEUbufECRAfPp",file:"멘토스 슬라이드.mp4"}]},
+  {name:"정글의 법칙", cat:"hum", field:"법",
+   desc:"AI 시대에 생기는 법적·윤리적 딜레마를 모의재판과 토론으로 풀어 보는 법 동아리입니다.",
+   acts:["실제 판례로 모의재판","AI 법률 상담 결과와 판례 비교·분석","과학기술 딜레마 설문조사와 통계 분석","조별 칼럼 쓰고 칼럼집 만들기"],
+   booth:"VR로 체험하는 트롤리 딜레마",
+   videos:[{label:"활동 영상",id:"1EyeYkJPh8KVnvIGElwDBF78hL3J8lFnE",file:"정글의 법칙 영상.mp4"},{label:"슬라이드",id:"1e-dBjgtWBQOTMkuyVsE-oVpU-ICt88iI",file:"정글의 법칙 슬라이드.mp4"}]},
+  {name:"코프", cat:"hum", field:"경영·경제",
+   desc:"학교 주변 상권을 데이터로 분석해 창업을 기획하고, 모의투자로 경제를 배우는 동아리입니다.",
+   acts:["상권정보시스템과 AI로 우리 동네 상권 분석","타깃 고객 설정, 린 캔버스로 창업 아이템 기획","재무제표 읽기, 기업 가치 분석","모의주식 투자와 매매 일지 분석"],
+   booth:"",
+   videos:[{label:"활동 영상",id:"1xH4Zg2W18HNwghFSep_lwXA4wrj74qgH",file:"코프 영상.mp4"},{label:"슬라이드",id:"17QxNA-0OOlRGW8wI8S0c6PcgtY9Qtygf",file:"코프 슬라이드.mp4"}]},
+  {name:"MAP", cat:"hum", field:"홍보·마케팅",
+   desc:"홍보와 마케팅을 주제로 활동하는 동아리입니다.",
+   acts:[], booth:"",
+   videos:[{label:"활동 영상",id:"1FghWEqpyAa5XFsualnD1beyUzwCXGc7R",file:"MAP 동아리 영상.mp4"},{label:"슬라이드",id:"18UiMIUezx7wZA9-O9uwK7ewKer6CMXvZ",file:"MAP 동아리 슬라이드.mp4"}]},
+
+  // ── 예체능
+  {name:"호미동", cat:"art", field:"미술·애니메이션",
+   desc:"각자 탐구 주제를 정해 1년 동안 자기만의 작품을 완성하는 미술 동아리입니다.",
+   acts:["나만의 주제 정하고 스케치","색연필·물감·마카·소묘 등 다양한 채색","한 해 동안 작품 완성하기"],
+   booth:"1년 동안 그린 작품 소개와 체험",
+   videos:[{label:"슬라이드",id:"18ZR2S7IQZ0U_Z1UjvmTzFlAv-YmnUFsa",file:"호미동 슬라이드.mp4"}]},
+  {name:"오선지", cat:"art", field:"농구",
+   desc:"농구 기본기부터 팀 전술까지 익히고, 경기 속 과학 원리도 탐구하는 농구 동아리입니다.",
+   acts:["드리블·패스·슛 기본기와 팀 전술 훈련","경기 기록(속도·성공률) 데이터 분석","슛의 포물선과 공 회전 원리 탐구","체육 관련 진로 탐색"],
+   booth:"1대1 · 3점슛 콘테스트",
+   videos:[{label:"슬라이드",id:"1hTBqpIq9fMQmZF-oK3QtDUlef2PA6wX7",file:"오선지 슬라이드.mp4"}]},
+  {name:"포아탄", cat:"art", field:"복싱",
+   desc:"줄넘기·달리기로 체력을 기르고 복싱 기본기를 제대로 배우는 복싱 동아리입니다.",
+   acts:["스텝과 기본 동작","미트·샌드백 훈련, 스파링","체력 훈련과 야외 운동"],
+   booth:"탭볼 만들기",
+   videos:[{label:"슬라이드",id:"1aRj_3hlhiy_e3B5lPpP1iZZMgTWCbOTv",file:"포아탄 슬라이드.mp4"}]},
+  {name:"페이즈", cat:"art", field:"방송댄스",
+   desc:"K-pop과 스트릿 댄스를 배우고 무대에 서는 방송댄스 동아리입니다.",
+   acts:["아이솔레이션·힙합·왁킹·락킹 기본기","학교 축제 무대 준비","학산 공연 연습"],
+   booth:"발표회 축하 공연",
+   videos:[{label:"슬라이드",id:"1L7WPPjV53tX2J5Ygrb43_8v2UCLXnz_C",file:"페이즈 댄스 슬라이드.mp4"}]},
 ];
 
-const $ = s => document.querySelector(s);
-const grid=$("#grid"), dlg=$("#player");
+const $=s=>document.querySelector(s);
+const dlg=$("#player");
 let filter="all", visible=[], cur=0, curVid=0;
+const viewUrl=id=>`https://drive.google.com/file/d/${id}/view`;
+
+function el(tag,cls,text){const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
 
 function render(){
   const q=$("#q").value.trim().toLowerCase();
-  visible = CLUBS.filter(c =>
-    (filter==="all" || c.videos.some(v=>v.kind===filter)) &&
-    (!q || (c.name+" "+c.sub+" "+c.videos.map(v=>v.file).join(" ")).toLowerCase().includes(q)));
-  grid.innerHTML="";
-  visible.forEach((c,i)=>{
-    const b=document.createElement("button");
-    b.className="card"; b.type="button";
-    b.innerHTML=`<div class="thumb"><span class="initial"></span><img alt="" loading="lazy"><span class="play"></span></div>
-      <div class="body"><h2></h2><p class="sub"></p><div class="tags"></div></div>`;
-    b.querySelector(".initial").textContent=c.name[0];
-    const img=b.querySelector("img");
-    img.src=`https://drive.google.com/thumbnail?id=${c.videos[0].id}&sz=w640`;
-    img.onerror=()=>img.remove();
-    b.querySelector("h2").textContent=c.name;
-    b.querySelector(".sub").textContent=c.sub;
-    const tags=b.querySelector(".tags");
-    c.videos.forEach(v=>{const t=document.createElement("span");t.className="tag";t.textContent=v.label;tags.append(t)});
-    b.onclick=()=>open(i);
-    grid.append(b);
-  });
-  $("#count").textContent=`동아리 ${visible.length}개 · 영상 ${visible.reduce((n,c)=>n+c.videos.length,0)}편`;
+  const list=$("#list"); list.innerHTML="";
+  visible=[];
+  for(const key of Object.keys(CATS)){
+    if(filter!=="all" && filter!==key) continue;
+    const clubs=CLUBS.filter(c=>c.cat===key && (!q ||
+      [c.name,c.field,c.desc,c.booth,...c.acts,CATS[key].name].join(" ").toLowerCase().includes(q)));
+    if(!clubs.length) continue;
+    const sec=el("section","cat "+key);
+    const h=el("h2",null,CATS[key].name); h.append(el("small",null,`${CATS[key].sub} · ${clubs.length}개`));
+    sec.append(h, el("p",null,CATS[key].text));
+    const grid=el("div","grid");
+    clubs.forEach(c=>{
+      const idx=visible.push(c)-1;
+      const b=el("button","card "+key); b.type="button";
+      b.append(el("span","field",c.field), el("h3",null,c.name), el("p","desc",c.desc));
+      const more=el("div","more"); more.append(el("span",null,`영상 ${c.videos.length}편`)); more.append(el("b",null,"보기 →"));
+      b.append(more);
+      b.onclick=()=>open(idx);
+      grid.append(b);
+    });
+    sec.append(grid); list.append(sec);
+  }
   $("#empty").hidden=visible.length>0;
 }
 
-function open(i){ cur=i; curVid=0; show(); if(!dlg.open) dlg.showModal(); }
+function open(i){cur=i;curVid=0;show();if(!dlg.open)dlg.showModal();}
 function show(){
   const c=visible[cur];
-  $("#ptitle").textContent=c.name+(c.sub?` — ${c.sub}`:"");
+  dlg.className=c.cat;
+  $("#ptitle").textContent=`${c.name} · ${CATS[c.cat].name}`;
+  $("#pfield").textContent=c.field;
+  $("#pdesc").textContent=c.desc;
+  const ul=$("#pacts"); ul.innerHTML="";
+  c.acts.forEach(a=>ul.append(el("li",null,a)));
+  ul.previousElementSibling.hidden=ul.hidden=!c.acts.length;
+  const booth=$("#pbooth"); booth.innerHTML="";
+  if(c.booth){booth.append(el("b",null,"발표회 체험 부스 "), document.createTextNode(c.booth)); booth.hidden=false;} else booth.hidden=true;
   const tabs=$("#tabs"); tabs.innerHTML="";
   c.videos.forEach((v,j)=>{
-    const t=document.createElement("button");
-    t.className="tab"; t.role="tab"; t.textContent=v.label;
-    t.setAttribute("aria-selected", j===curVid);
-    t.onclick=()=>{curVid=j;show()};
+    const t=el("button","tab",v.label); t.setAttribute("role","tab");
+    t.setAttribute("aria-selected",j===curVid); t.onclick=()=>{curVid=j;show();};
     tabs.append(t);
   });
+  tabs.hidden=c.videos.length<2;
   const v=c.videos[curVid];
-  $("#frame").innerHTML=`<iframe src="https://drive.google.com/file/d/${v.id}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-  $("#fname").textContent=v.file;
-  $("#open").href=`https://drive.google.com/file/d/${v.id}/view`;
+  $("#frame").innerHTML=`<iframe src="https://drive.google.com/file/d/${v.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${v.file}"></iframe>`;
+  $("#open").href=viewUrl(v.id);
 }
-function step(d){ cur=(cur+d+visible.length)%visible.length; curVid=0; show(); }
+function step(d){cur=(cur+d+visible.length)%visible.length;curVid=0;show();}
 
 $("#prev").onclick=()=>step(-1);
 $("#next").onclick=()=>step(1);
 $("#close").onclick=()=>dlg.close();
-dlg.addEventListener("close",()=>{$("#frame").innerHTML=""});
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-document.addEventListener("keydown",e=>{
-  if(!dlg.open) return;
-  if(e.key==="ArrowLeft") step(-1);
-  if(e.key==="ArrowRight") step(1);
-});
+dlg.addEventListener("close",()=>{$("#frame").innerHTML="";});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+document.addEventListener("keydown",e=>{if(!dlg.open)return; if(e.key==="ArrowLeft")step(-1); if(e.key==="ArrowRight")step(1);});
 $("#q").addEventListener("input",render);
 document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
   filter=ch.dataset.f;
